@@ -1,5 +1,5 @@
 import { RULESET_VERSION } from './lookups';
-import { sanitizeLine, validateIdentifier } from './parser';
+import { validateIdentifier } from './parser';
 import type { BatchParseResult, BatchSummary, ParseOptions, ParsedRow } from './types';
 
 function nowMs(): number {
@@ -91,15 +91,18 @@ export function parseBatch(input: string, options?: ParseOptions): BatchParseRes
 
   for (let i = 0; i < rawLines.length; i++) {
     const rawLine = rawLines[i] ?? '';
-    const lineNumber = i + 1;
-
-    const precheck = sanitizeLine(rawLine);
-    if (precheck.normalized.length === 0) {
+    if (rawLine.length === 0) {
       blankLinesSkipped++;
       continue;
     }
 
+    const lineNumber = i + 1;
     const parsed = validateIdentifier(rawLine, lineNumber, options);
+    if (parsed.normalized.length === 0) {
+      blankLinesSkipped++;
+      continue;
+    }
+
     const firstSeenLine = firstSeenByNormalized.get(parsed.normalized);
 
     if (firstSeenLine !== undefined) {
