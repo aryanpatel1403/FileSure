@@ -1,0 +1,60 @@
+{
+  "hooks": [
+    {
+      "name": "sensitive-path-guard",
+      "description": "Blocks agent from reading or writing secret files: .env, keys, credentials",
+      "event": "pre-tool-call",
+      "tools": ["view_file", "replace_file_content", "write_to_file", "multi_replace_file_content", "read_file", "edit_file", "write_file"],
+      "action": "block",
+      "patterns": [
+        "\\.env$",
+        "\\.env\\..*",
+        "\\.env\\.local$",
+        ".*\\.env\\..*\\.local$",
+        ".*\\.key$",
+        ".*\\.pem$",
+        ".*id_rsa.*",
+        ".*id_ed25519.*",
+        ".*/keys/.*",
+        ".*credentials.*\\.json$"
+      ],
+      "message": "BLOCKED: Access to sensitive file denied. Do not read or modify .env files, keys, PEM certificates, or credential files."
+    },
+    {
+      "name": "destructive-command-guard",
+      "description": "Intercepts destructive shell commands and requires explicit confirmation",
+      "event": "pre-tool-call",
+      "tools": ["run_command"],
+      "action": "ask",
+      "patterns": [
+        "rm -rf",
+        "Remove-Item.*-Recurse.*-Force",
+        "force-push",
+        "--force-with-lease",
+        "push.*--force",
+        "git.*reset --hard"
+      ],
+      "message": "DANGEROUS COMMAND DETECTED. Explicit human approval is required before proceeding."
+    },
+    {
+      "name": "direct-main-commit-guard",
+      "description": "Warns when attempting to commit or push directly to main or master",
+      "event": "pre-tool-call",
+      "tools": ["run_command"],
+      "action": "ask",
+      "patterns": [
+        "git.*commit.*main",
+        "git.*push.*origin main",
+        "git.*push.*origin master"
+      ],
+      "message": "WARNING: Avoid committing directly to main/master. Use a feature branch (e.g. feat/cin-engine-v1)."
+    },
+    {
+      "name": "pre-stop-verification-gate",
+      "description": "Reminds agent to confirm verification passed before stopping",
+      "event": "pre-stop",
+      "action": "notify",
+      "message": "VERIFICATION GATE: Before declaring completion, confirm applicable checks passed (`npm run typecheck`, `npm run lint`, `npm run test`, `npm run test:e2e`, `npm run build`) and report actual output."
+    }
+  ]
+}
