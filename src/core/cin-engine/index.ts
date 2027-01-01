@@ -1,0 +1,56 @@
+export {
+  CIN_LENGTH,
+  CIN_SEGMENTS_META,
+  COMPANY_TYPES,
+  COMPANY_TYPE_LIST,
+  EDGE_CASES_SAMPLE_BATCH,
+  FILESURE_CIN,
+  LEGACY_ROC_CURRENT_MAP,
+  LLPIN_CANONICAL_LENGTH,
+  MIN_INCORP_YEAR,
+  MIXED_SAMPLE_BATCH,
+  NIC_DIVISIONS,
+  REFERENCE_DATASET_VERSION,
+  ROC_CODES,
+  ROC_CODE_LIST,
+  RULESET_VERSION,
+  SAMPLE_LISTED_CIN,
+  generateLargeSampleBatch,
+  getNicDivisionHint,
+} from './lookups';
+export type { CompanyTypeCode, RocCode } from './lookups';
+
+export { sanitizeLine, validateIdentifier } from './parser';
+export {
+  applyAllAutoFixes,
+  computeBatchSummary,
+  parseBatch,
+  replaceLineInBatch,
+} from './batch';
+
+export type {
+  BadRange,
+  BatchParseResult,
+  BatchSummary,
+  CinDecodedFields,
+  CinSegmentMeta,
+  CompanyTypeInfo,
+  DiagnosticError,
+  LlpinDecodedFields,
+  NicDivisionInfo,
+  ParseOptions,
+  ParsedCinInvalidRow,
+  ParsedCinValidRow,
+  ParsedLlpinInvalidRow,
+  ParsedLlpinValidRow,
+  ParsedRow,
+  ParsedUnknownRow,
+  PartialCinDecodedFields,
+  RocCategory,
+  RocCodeInfo,
+  SanitizedLine,
+  SuggestedFix,
+  ValidationErrorCode,
+  ValidationWarning,
+  ValidationWarningCode,
+} from './types';
